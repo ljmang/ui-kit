@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "ljmang/ui-kit",
+  "version": "1.0.0",
+  "repository": "https://github.com/ljmang/ui-kit",
+  "previewUrl": "https://ljmang.github.io/ui-kit/",
+  "stack": {
+    "framework": "React 19 + TypeScript + Vite",
+    "styling": "Tailwind CSS v4",
+    "primitives": "Radix UI / shadcn/ui",
+    "icons": "lucide-react"
+  },
+  "deduplicationRules": [
+    {
+      "prefer": "radix-ui",
+      "avoid": ["headlessui (in React)", "floating-ui (for standard popovers/tooltips)"],
+      "reason": "Radix UI powers shadcn/ui and bundles Floating UI internally."
+    },
+    {
+      "prefer": "sonner",
+      "avoid": ["react-hot-toast"],
+      "reason": "Better stacking animations and default shadcn/ui integration."
+    },
+    {
+      "prefer": "embla-carousel",
+      "avoid": ["swiper (for standard carousels)"],
+      "reason": "Lightweight, headless, zero CSS conflicts with Tailwind."
+    },
+    {
+      "prefer": "radix-select / cmdk combobox",
+      "avoid": ["react-select"],
+      "reason": "Consistent Tailwind theming without overriding legacy CSS-in-JS styles."
+    }
+  ],
+  "components": [
+    {
+      "id": "radix-ui",
+      "name": "Radix UI Primitives",
+      "category": "foundation",
+      "packages": [
+        "@radix-ui/react-dialog",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-select",
+        "@radix-ui/react-tabs",
+        "@radix-ui/react-tooltip"
+      ],
+      "installCmd": "pnpm add @radix-ui/react-dialog @radix-ui/react-popover @radix-ui/react-select @radix-ui/react-tabs @radix-ui/react-tooltip",
+      "shadcnCmd": "npx shadcn@latest add dialog popover select tabs tooltip",
+      "demoFile": "src/demos/RadixDemo.tsx",
+      "repo": "https://github.com/radix-ui/primitives",
+      "whenToUse": "Dialogs, popovers, selects, tabs, tooltips, and accessible interactive primitives.",
+      "avoidWhen": "Vue projects (use Headless UI instead)."
+    },
+    {
+      "id": "lucide-react",
+      "name": "Lucide React",
+      "category": "foundation",
+      "packages": ["lucide-react"],
+      "installCmd": "pnpm add lucide-react",
+      "demoFile": "src/demos/LucideDemo.tsx",
+      "repo": "https://github.com/lucide-icons/lucide",
+      "whenToUse": "All standard UI icons.",
+      "avoidWhen": "Brand logos or multi-color illustrations."
+    },
+    {
+      "id": "sonner",
+      "name": "Sonner",
+      "category": "feedback",
+      "packages": ["sonner"],
+      "installCmd": "pnpm add sonner",
+      "shadcnCmd": "npx shadcn@latest add sonner",
+      "demoFile": "src/demos/SonnerDemo.tsx",
+      "repo": "https://github.com/emilkowalski/sonner",
+      "whenToUse": "Toast notifications, undo actions, and async promise status toasts.",
+      "avoidWhen": "Never install alongside react-hot-toast."
+    },
+    {
+      "id": "cmdk",
+      "name": "cmdk",
+      "category": "feedback",
+      "packages": ["cmdk"],
+      "installCmd": "pnpm add cmdk",
+      "shadcnCmd": "npx shadcn@latest add command",
+      "demoFile": "src/demos/CmdkDemo.tsx",
+      "repo": "https://github.com/pacocoursey/cmdk",
+      "whenToUse": "Global ⌘K command menus and searchable comboboxes.",
+      "avoidWhen": "Simple 3-5 option dropdowns (use Radix Select)."
+    },
+    {
+      "id": "react-markdown",
+      "name": "React Markdown + GFM",
+      "category": "feedback",
+      "packages": ["react-markdown", "remark-gfm"],
+      "installCmd": "pnpm add react-markdown remark-gfm",
+      "demoFile": "src/demos/MarkdownDemo.tsx",
+      "repo": "https://github.com/remarkjs/react-markdown",
+      "whenToUse": "AI chat streams, docs, changelogs, and blog posts.",
+      "avoidWhen": "WYSIWYG rich text editing (use Tiptap or Lexical)."
+    },
+    {
+      "id": "react-hook-form",
+      "name": "React Hook Form + Zod",
+      "category": "forms",
+      "packages": ["react-hook-form", "zod", "@hookform/resolvers"],
+      "installCmd": "pnpm add react-hook-form zod @hookform/resolvers",
+      "shadcnCmd": "npx shadcn@latest add form",
+      "demoFile": "src/demos/HookFormDemo.tsx",
+      "repo": "https://github.com/react-hook-form/react-hook-form",
+      "whenToUse": "Any validated form with TypeScript schema safety.",
+      "avoidWhen": "Single uncontrolled search input."
+    },
+    {
+      "id": "input-otp",
+      "name": "input-otp",
+      "category": "forms",
+      "packages": ["input-otp"],
+      "installCmd": "pnpm add input-otp",
+      "shadcnCmd": "npx shadcn@latest add input-otp",
+      "demoFile": "src/demos/InputOtpDemo.tsx",
+      "repo": "https://github.com/guilhermerodz/input-otp",
+      "whenToUse": "SMS/email OTP verification codes and 2FA inputs.",
+      "avoidWhen": "Standard text or password inputs."
+    },
+    {
+      "id": "react-day-picker",
+      "name": "React Day Picker",
+      "category": "forms",
+      "packages": ["react-day-picker", "date-fns"],
+      "installCmd": "pnpm add react-day-picker date-fns",
+      "shadcnCmd": "npx shadcn@latest add calendar",
+      "demoFile": "src/demos/DayPickerDemo.tsx",
+      "repo": "https://github.com/gpbl/react-day-picker",
+      "whenToUse": "Date pickers, date ranges, and scheduling calendars.",
+      "avoidWhen": "Simple native date input on mobile."
+    },
+    {
+      "id": "react-dropzone",
+      "name": "React Dropzone",
+      "category": "forms",
+      "packages": ["react-dropzone"],
+      "installCmd": "pnpm add react-dropzone",
+      "demoFile": "src/demos/DropzoneDemo.tsx",
+      "repo": "https://github.com/react-dropzone/react-dropzone",
+      "whenToUse": "Drag-and-drop file upload areas with file validation and preview.",
+      "avoidWhen": "Single button file pickers."
+    },
+    {
+      "id": "tanstack-table",
+      "name": "TanStack Table",
+      "category": "data",
+      "packages": ["@tanstack/react-table"],
+      "installCmd": "pnpm add @tanstack/react-table",
+      "shadcnCmd": "npx shadcn@latest add table",
+      "demoFile": "src/demos/TanStackTableDemo.tsx",
+      "repo": "https://github.com/TanStack/table",
+      "whenToUse": "Sortable, filterable, paginated admin/SaaS tables (pair with @tanstack/react-virtual for 1000+ rows).",
+      "avoidWhen": "Small static HTML tables."
+    },
+    {
+      "id": "recharts",
+      "name": "Recharts",
+      "category": "data",
+      "packages": ["recharts"],
+      "installCmd": "pnpm add recharts",
+      "shadcnCmd": "npx shadcn@latest add chart",
+      "demoFile": "src/demos/RechartsDemo.tsx",
+      "repo": "https://github.com/recharts/recharts",
+      "whenToUse": "Line, area, bar, and pie charts in dashboards.",
+      "avoidWhen": "Geo maps or massive 100k+ point canvas charts (use ECharts)."
+    },
+    {
+      "id": "number-flow",
+      "name": "number-flow",
+      "category": "data",
+      "packages": ["@number-flow/react"],
+      "installCmd": "pnpm add @number-flow/react",
+      "demoFile": "src/demos/NumberFlowDemo.tsx",
+      "repo": "https://github.com/barvian/number-flow",
+      "whenToUse": "Animated pricing toggles, currency balances, and KPI counters.",
+      "avoidWhen": "High-frequency sub-second telemetry logs."
+    },
+    {
+      "id": "vaul",
+      "name": "Vaul",
+      "category": "layout",
+      "packages": ["vaul"],
+      "installCmd": "pnpm add vaul",
+      "shadcnCmd": "npx shadcn@latest add drawer",
+      "demoFile": "src/demos/VaulDemo.tsx",
+      "repo": "https://github.com/emilkowalski/vaul",
+      "whenToUse": "Mobile bottom sheets and gesture-dismissible drawers.",
+      "avoidWhen": "Complex desktop multi-step modals (use Radix Dialog)."
+    },
+    {
+      "id": "react-resizable-panels",
+      "name": "React Resizable Panels",
+      "category": "layout",
+      "packages": ["react-resizable-panels"],
+      "installCmd": "pnpm add react-resizable-panels",
+      "shadcnCmd": "npx shadcn@latest add resizable",
+      "demoFile": "src/demos/ResizablePanelsDemo.tsx",
+      "repo": "https://github.com/bvaughn/react-resizable-panels",
+      "whenToUse": "IDE-like split panes, AI workbenches, and adjustable layouts.",
+      "avoidWhen": "Standard marketing pages or mobile layouts."
+    },
+    {
+      "id": "dnd-kit",
+      "name": "dnd-kit",
+      "category": "layout",
+      "packages": ["@dnd-kit/core", "@dnd-kit/sortable", "@dnd-kit/utilities"],
+      "installCmd": "pnpm add @dnd-kit/core @dnd-kit/sortable @dnd-kit/utilities",
+      "demoFile": "src/demos/DndKitDemo.tsx",
+      "repo": "https://github.com/clauderic/dnd-kit",
+      "whenToUse": "Sortable lists, Kanban boards, and accessible drag-and-drop.",
+      "avoidWhen": "Static lists without reordering."
+    },
+    {
+      "id": "embla-carousel",
+      "name": "Embla Carousel",
+      "category": "layout",
+      "packages": ["embla-carousel-react"],
+      "installCmd": "pnpm add embla-carousel-react",
+      "shadcnCmd": "npx shadcn@latest add carousel",
+      "demoFile": "src/demos/EmblaDemo.tsx",
+      "repo": "https://github.com/davidjerleke/embla-carousel",
+      "whenToUse": "Smooth, lightweight carousels and image sliders.",
+      "avoidWhen": "3D cube/coverflow transitions (use Swiper)."
+    }
+  ]
+}
